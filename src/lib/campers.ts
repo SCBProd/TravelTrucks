@@ -9,41 +9,13 @@ import type {
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 
-console.log(
-  "API BASE URL:",
-  API_BASE_URL
-);
-
-
 
 export async function getCampById(
   camperId: string,
 ): Promise<CamperDetails | null> {
-
-
-  console.log(
-    "getCampById ID:",
-    camperId
-  );
-
-
   const url =
     `${API_BASE_URL}/campers/${encodeURIComponent(camperId)}`;
-
-
-  console.log(
-    "REQUEST URL:",
-    url
-  );
-
-
   const res = await fetch(url);
-
-
-  console.log(
-    "RESPONSE STATUS:",
-    res.status
-  );
 
 
   if (res.status === 404) {
@@ -58,16 +30,7 @@ export async function getCampById(
   }
 
 
-  const data = await res.json();
-
-
-  console.log(
-    "API DATA:",
-    data
-  );
-
-
-  return data as CamperDetails;
+  return (await res.json()) as CamperDetails;
 }
 
 
@@ -80,21 +43,7 @@ export async function getCampReview(
 
   const url =
     `${API_BASE_URL}/campers/${encodeURIComponent(camperId)}/reviews`;
-
-
-  console.log(
-    "REVIEWS URL:",
-    url
-  );
-
-
   const res = await fetch(url);
-
-
-  console.log(
-    "REVIEWS STATUS:",
-    res.status
-  );
 
 
   if (res.status === 404) {
@@ -123,14 +72,6 @@ export async function CBookingReq(
 
   const url =
     `${API_BASE_URL}/campers/${encodeURIComponent(camperId)}/booking-requests`;
-
-
-  console.log(
-    "BOOKING URL:",
-    url
-  );
-
-
   const response = await fetch(
     url,
     {

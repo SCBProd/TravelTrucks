@@ -1,127 +1,63 @@
-# TravelTrucks 🚐
+# TravelTrucks
 
-A modern web application for browsing and exploring camper vehicles.
+TravelTrucks is a responsive web application for finding and booking campervans. It is built with Next.js, TypeScript, and the TravelTrucks API.
 
-**TravelTrucks** allows users to discover available campers through a clean and responsive interface designed for travelers looking for comfortable road trip solutions.
+## Features
 
-## ✨ Features
+- Browse campers with incremental pagination.
+- Filter campers by location, body type, engine, and transmission.
+- View camper details, features, photos, and reviews.
+- Switch between images in the camper gallery.
+- Submit a booking request with client-side form validation.
+- See loading, empty, and request-error states.
 
-- Browse available camper vehicles
-- View camper details
-- Responsive design for different screen sizes
-- Modern and user-friendly interface
-- Built with a scalable Next.js architecture
-- Type-safe development with TypeScript
+## Technology
 
-## 🛠 Technologies
+- Next.js
+- React
+- TypeScript
+- TanStack Query
+- Axios
+- CSS Modules
 
-The project is built using:
+## Installation and use
 
-- **Next.js** — React framework for production-ready applications
-- **React** — library for building user interfaces
-- **TypeScript** — static typing for safer code
-- **CSS** — styling and responsive layouts
-- **ESLint** — code quality and consistency
+1. Clone the repository:
 
-## 📂 Project Structure
+   ```bash
+   git clone https://github.com/SCBProd/TravelTrucks.git
+   cd TravelTrucks
+   ```
 
-```text
-TravelTrucks
-│
-├── public/              # Static assets
-│
-├── src/                 # Application source code
-│
-├── next.config.ts       # Next.js configuration
-├── package.json         # Dependencies and scripts
-├── tsconfig.json        # TypeScript configuration
-└── eslint.config.mjs    # ESLint configuration
-```
+2. Install dependencies:
 
-## 🚀 Getting Started
+   ```bash
+   npm install
+   ```
 
-Follow these steps to run the project locally.
+3. Create a `.env` file and add the API URL:
 
-### 1. Clone the repository
+   ```env
+   NEXT_PUBLIC_API_BASE_URL=https://campers-api.goit.study
+   ```
 
-```bash
-git clone https://github.com/SCBProd/TravelTrucks.git
-```
+4. Start the development server:
 
-### 2. Install dependencies
+   ```bash
+   npm run dev
+   ```
 
-```bash
-npm install
-```
+Open [http://localhost:3000](http://localhost:3000) in a browser.
 
-### 3. Start the development server
+## Scripts
 
 ```bash
-npm run dev
+npm run dev    # Start the development server
+npm run lint   # Check code quality
+npm run build  # Create a production build
+npm run start  # Start the production server
 ```
 
-Open your browser and navigate to:
+## Author
 
-```text
-http://localhost:3000
-```
-
-## 📦 Available Scripts
-
-### Development mode
-
-```bash
-npm run dev
-```
-
-Runs the application in development mode.
-
-### Production build
-
-```bash
-npm run build
-```
-
-Creates an optimized production build.
-
-### Start production server
-
-```bash
-npm run start
-```
-
-Runs the production version of the application.
-
-### Lint
-
-```bash
-npm run lint
-```
-
-Checks the project for code quality issues.
-
-## 🌍 Deployment
-
-The application can be deployed on any platform supporting Next.js applications, such as:
-
-- Vercel
-- Netlify
-- Other Node.js hosting platforms
-
-## 📌 Future Improvements
-
-Possible improvements:
-
-- Add advanced camper filtering
-- Implement user favorites
-- Add booking functionality
-- Connect with a backend API
-- Add authentication
-
-## 👨‍💻 Author
-
-Created by **SCBProd**
-
----
-
-🚐 **TravelTrucks — find your perfect camper and start your next adventure.**
+SCBProd
