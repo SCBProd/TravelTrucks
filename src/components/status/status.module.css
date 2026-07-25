@@ -1,0 +1,198 @@
+.emptyState,
+.errorState {
+    display: flex;
+    width: 888px;
+    padding: 24px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border-radius: 16px;
+    background-color: var(--color-surface);
+    text-align: center;
+}
+
+.loadingSpinner {
+  width: 72px;
+  height: 72px;
+  border: 6px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+.emptyState {
+    height: 840px;
+    justify-content: flex-start;
+}
+
+.errorState {
+    min-height: 840px;
+}
+
+.emptyStateImage {
+    width: 488px;
+    max-width: 100%;
+    height: 463px;
+    object-fit: contain;
+}
+
+.emptyStateTitle,
+.errorTitle {
+    margin-top: 24px;
+    color: var(--color-text);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.33;
+}
+
+.emptyStateDescription,
+.errorDescription {
+    margin-top: 8px;
+    color: var(--color-text-secondary);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.emptyStateControls {
+    display: flex;
+    margin-top: 43px;
+    gap: 16px;
+}
+
+.emptyStateTitle {
+    margin-top: 21px;
+}
+
+.emptyStateDescription {
+    margin-top: 16px;
+    color: var(--color-text);
+    font-weight: 500;
+}
+
+.actionButton {
+    width: 192px;
+    height: 56px;
+    min-height: 56px;
+    border-radius: 200px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+}
+
+.clearButton {
+    padding: 16px 32px;
+    color: var(--color-text);
+    background-color: var(--color-white);
+    border-color: var(--color-border);
+}
+
+.showAllButton {
+    padding: 16px 60px;
+    color: var(--color-white);
+    background-color: var(--color-primary);
+}
+
+.errorTitle {
+    margin-top: 0;
+}
+
+.errorState> :last-child {
+    margin-top: 24px;
+}
+
+.loadingOverlay {
+    position: fixed;
+    z-index: 20;
+    inset: var(--header-height) 0 0;
+    display: grid;
+    padding: 20px;
+    place-items: center;
+    background-color: rgb(223 223 223 / 44%);
+}
+
+.loadingContainer {
+    display: flex;
+    width: min(543px, 100%);
+    height: 296px;
+    padding: 48px 96px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border-radius: 16px;
+    background-color: var(--color-white);
+    text-align: center;
+}
+
+.loadingSpinner {
+    width: 72px;
+    height: 72px;
+    border: 6px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+}
+
+.loadingHeading {
+    margin-top: 32px;
+    color: var(--color-text);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.33;
+}
+
+.loadingDescription {
+    margin-top: 16px;
+    color: var(--color-text);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 1439px) {
+
+    .emptyState,
+    .errorState {
+        width: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .emptyState,
+    .errorState {
+        min-height: 600px;
+    }
+
+    .emptyState {
+        height: auto;
+    }
+
+    .emptyStateImage {
+        height: auto;
+    }
+
+    .emptyStateControls {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .actionButton {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loadingSpinner {
+        animation-duration: 1.6s;
+    }
+}
