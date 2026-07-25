@@ -1,22 +1,16 @@
 "use client";
 
 import { Icon } from "@/components/Icon/Icon";
+import type { CamperFilters } from "@/api/camper";
 import { useState, type FormEvent } from "react";
 
 import css from "./page.module.css";
 
-type Filters = {
-    location: string;
-    form: string;
-    engine: string;
-    transmission: string;
-};
-
 type Props = {
-    onFilter: (filters: Filters) => void;
+    onFilter: (filters: CamperFilters) => void;
 };
 
-const initialFilters: Filters = {
+const initialFilters: CamperFilters = {
     location: "",
     form: "",
     engine: "",
@@ -24,7 +18,7 @@ const initialFilters: Filters = {
 };
 
 export default function Filter({ onFilter }: Props) {
-    const [filters, setFilters] = useState<Filters>({
+    const [filters, setFilters] = useState<CamperFilters>({
         ...initialFilters,
     });
 
@@ -47,7 +41,7 @@ export default function Filter({ onFilter }: Props) {
 
 
     const updateFilter = (
-        key: keyof Filters,
+        key: keyof CamperFilters,
         value: string
     ) => {
         setFilters((prev) => ({

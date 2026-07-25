@@ -6,7 +6,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import Filter from "@/components/Filter/page";
 import CamperList from "@/components/CamperList/camplist";
 
-import { fetchCampers } from "@/api/camper";
+import { fetchCampers, type CamperFilters } from "@/api/camper";
 
 import {
   EmptyState,
@@ -17,15 +17,7 @@ import {
 import css from "./page.module.css";
 
 
-type Filters = {
-  location: string;
-  form: string;
-  engine: string;
-  transmission: string;
-};
-
-
-const initialFilters: Filters = {
+const initialFilters: CamperFilters = {
   location: "",
   form: "",
   engine: "",
@@ -34,7 +26,7 @@ const initialFilters: Filters = {
 
 
 export default function CatalogPage() {
-  const [filters, setFilters] = useState<Filters>(initialFilters);
+  const [filters, setFilters] = useState<CamperFilters>(initialFilters);
 
 
   const {
@@ -46,8 +38,8 @@ export default function CatalogPage() {
     isError,
     refetch,
   } = useInfiniteQuery({
-    queryKey: ["campers"],
-    queryFn: fetchCampers,
+    queryKey: ["campers", filters],
+    queryFn: ({ pageParam }) => fetchCampers({ pageParam, filters }),
     initialPageParam: 1,
 
     getNextPageParam: (lastPage) => {
@@ -60,25 +52,6 @@ export default function CatalogPage() {
 
   const campers =
     data?.pages.flatMap((page) => page.campers) ?? [];
-
-
-  const filteredCampers = campers.filter((camper) => {
-    return (
-      (!filters.location ||
-        camper.location
-          .toLowerCase()
-          .includes(filters.location.toLowerCase())) &&
-
-      (!filters.form ||
-        camper.form === filters.form) &&
-
-      (!filters.engine ||
-        camper.engine === filters.engine) &&
-
-      (!filters.transmission ||
-        camper.transmission === filters.transmission)
-    );
-  });
 
 
   const clearFilters = () => {
@@ -112,7 +85,7 @@ export default function CatalogPage() {
 
       <section className={css.campers}>
 
-        {filteredCampers.length === 0 ? (
+        {campers.length === 0 ? (
 
           <EmptyState
             onClear={clearFilters}
@@ -122,7 +95,7 @@ export default function CatalogPage() {
 
           <>
             <CamperList
-              campers={filteredCampers}
+              campers={campers}
             />
 
 

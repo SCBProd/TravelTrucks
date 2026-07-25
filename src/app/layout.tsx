@@ -15,8 +15,11 @@ const manrope = Manrope({
 });
 
 export const metadata = {
-  title: "TravelTrucks",
-  description: "TravelTrucks website",
+  title: {
+    default: "TravelTrucks | Camper rental",
+    template: "%s | TravelTrucks",
+  },
+  description: "Browse, filter, and book a camper for your next journey.",
 };
 
 export default function RootLayout({

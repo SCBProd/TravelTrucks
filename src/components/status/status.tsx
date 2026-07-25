@@ -99,7 +99,7 @@ export function LoadingState() {
   />
 
         <p className={styles.loadingHeading}>
-          Loading tracks...
+          Loading campers...
         </p>
 
         <p className={styles.loadingDescription}>

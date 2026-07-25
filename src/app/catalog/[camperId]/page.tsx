@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 
 import { BForm } from "@/components/booking/bookingForm/BForm";
@@ -23,8 +24,6 @@ export async function generateMetadata({
 
   const { camperId } = await params;
 
-  console.log("METADATA ID:", camperId);
-
   const camper = await getCampById(camperId);
 
   if (!camper) {
@@ -44,20 +43,10 @@ export default async function CamperDetailsPage({
   params,
 }: CamperDetailsPageProps) {
 
-  console.log("RAW PARAMS:", params);
-
   const { camperId } = await params;
-
-  console.log("PAGE CAMPER ID:", camperId);
-
-
   const camper = await getCampById(camperId);
-
-  console.log("PAGE CAMPER:", camper);
-
-
   if (!camper) {
-    return <h1>CAMPER NOT FOUND</h1>;
+    notFound();
   }
 
 

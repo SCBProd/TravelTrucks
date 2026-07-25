@@ -34,7 +34,6 @@ export function CampInfoPanel({ camper }: CamperDetailsPanelProps) {
     <div className={styles.column}>
       <article className={styles.overview}>
         <h1 className={styles.name}>{camper.name}</h1>
-
         <div className={styles.meta}>
           <span className={styles.metaItem}>
             <Icon name="Rating" size={16} />
@@ -46,18 +45,14 @@ export function CampInfoPanel({ camper }: CamperDetailsPanelProps) {
           </span>
         </div>
 
-        <p className={styles.price}>€{camper.price}</p>
+        <p className={styles.price}>{"\u20AC"}{camper.price}</p>
         <p className={styles.description}>{camper.description}</p>
       </article>
 
-      <section
-        className={styles.details}
-        aria-labelledby="vehicle-details-heading"
-      >
+      <section className={styles.details} aria-labelledby="vehicle-details-heading">
         <h2 className={styles.detailsHeading} id="vehicle-details-heading">
           Vehicle details
         </h2>
-
         <ul className={styles.badges} aria-label="Camper features">
           {badges.map((badge) => (
             <li className={styles.badge} key={badge}>
@@ -67,7 +62,6 @@ export function CampInfoPanel({ camper }: CamperDetailsPanelProps) {
         </ul>
 
         <div className={styles.divider} />
-
         <dl className={styles.spec}>
           {spec.map(([label, value]) => (
             <div className={styles.specification} key={label}>
