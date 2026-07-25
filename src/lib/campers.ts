@@ -5,75 +5,150 @@ import type {
   BookingResponse,
 } from "@/types/camper";
 
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+
+
+console.log(
+  "API BASE URL:",
+  API_BASE_URL
+);
+
 
 
 export async function getCampById(
   camperId: string,
 ): Promise<CamperDetails | null> {
-  const url = `${API_BASE_URL}/campers/${encodeURIComponent(camperId)}`;
 
-  console.log("REQUEST:", url);
+
+  console.log(
+    "getCampById ID:",
+    camperId
+  );
+
+
+  const url =
+    `${API_BASE_URL}/campers/${encodeURIComponent(camperId)}`;
+
+
+  console.log(
+    "REQUEST URL:",
+    url
+  );
+
 
   const res = await fetch(url);
 
-  console.log("RESPONSE:", res.status);
+
+  console.log(
+    "RESPONSE STATUS:",
+    res.status
+  );
+
 
   if (res.status === 404) {
     return null;
   }
 
+
   if (!res.ok) {
-    throw new Error(`Unable to load camper (${res.status}).`);
+    throw new Error(
+      `Unable to load camper (${res.status}).`
+    );
   }
 
-  return (await res.json()) as CamperDetails;
+
+  const data = await res.json();
+
+
+  console.log(
+    "API DATA:",
+    data
+  );
+
+
+  return data as CamperDetails;
 }
+
+
 
 
 export async function getCampReview(
   camperId: string,
 ): Promise<CamperReview[]> {
-  const url = `${API_BASE_URL}/campers/${encodeURIComponent(camperId)}/reviews`;
 
-  console.log("REVIEWS REQUEST:", url);
+
+  const url =
+    `${API_BASE_URL}/campers/${encodeURIComponent(camperId)}/reviews`;
+
+
+  console.log(
+    "REVIEWS URL:",
+    url
+  );
+
 
   const res = await fetch(url);
 
-  console.log("REVIEWS RESPONSE:", res.status);
+
+  console.log(
+    "REVIEWS STATUS:",
+    res.status
+  );
+
 
   if (res.status === 404) {
     return [];
   }
 
+
   if (!res.ok) {
-    throw new Error(`Unable to load reviews (${res.status}).`);
+    throw new Error(
+      `Unable to load reviews (${res.status}).`
+    );
   }
+
 
   return (await res.json()) as CamperReview[];
 }
+
+
 
 
 export async function CBookingReq(
   camperId: string,
   bookingRequest: BookingRequest,
 ): Promise<BookingResponse> {
-  const res = await fetch(
-    `${API_BASE_URL}/campers/${encodeURIComponent(camperId)}/booking-requests`,
+
+
+  const url =
+    `${API_BASE_URL}/campers/${encodeURIComponent(camperId)}/booking-requests`;
+
+
+  console.log(
+    "BOOKING URL:",
+    url
+  );
+
+
+  const response = await fetch(
+    url,
     {
       method: "POST",
+      body: JSON.stringify(bookingRequest),
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(bookingRequest),
-    },
+    }
   );
 
-  if (!res.ok) {
+
+  if (!response.ok) {
     throw new Error(
-      `Unable to send booking request (${res.status}).`,
+      `Unable to send booking request (${response.status}).`
     );
   }
 
-  return (await res.json()) as BookingResponse;
+
+  return (await response.json()) as BookingResponse;
 }

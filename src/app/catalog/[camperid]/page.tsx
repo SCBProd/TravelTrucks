@@ -16,10 +16,14 @@ type CamperDetailsPageProps = {
   }>;
 };
 
+
 export async function generateMetadata({
   params,
 }: CamperDetailsPageProps): Promise<Metadata> {
+
   const { camperId } = await params;
+
+  console.log("METADATA ID:", camperId);
 
   const camper = await getCampById(camperId);
 
@@ -35,43 +39,58 @@ export async function generateMetadata({
   };
 }
 
+
 export default async function CamperDetailsPage({
   params,
 }: CamperDetailsPageProps) {
+
+  console.log("RAW PARAMS:", params);
+
   const { camperId } = await params;
 
-  console.log("ID:", camperId);
+  console.log("PAGE CAMPER ID:", camperId);
+
 
   const camper = await getCampById(camperId);
 
-  console.log("CAMPER:", camper);
+  console.log("PAGE CAMPER:", camper);
 
-  // тимчасово без notFound для дебагу
+
   if (!camper) {
     return <h1>CAMPER NOT FOUND</h1>;
   }
 
+
   const camperFeedback = await getCampReview(camper.id);
+
 
   return (
     <main className={styles.wrapper}>
       <div className={styles.container}>
+
         <div className={styles.topSection}>
+
           <CampGallery
             camperName={camper.name}
             images={camper.gallery}
           />
 
           <CampInfoPanel camper={camper} />
+
         </div>
 
+
         <div className={styles.bottomSection}>
+
           <CamperReview reviews={camperFeedback} />
+
 
           <div className={styles.reservationBox}>
             <BForm camperId={camper.id} />
           </div>
+
         </div>
+
       </div>
     </main>
   );
