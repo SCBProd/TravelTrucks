@@ -3,6 +3,7 @@
     width: 888px;
     height: 312px;
     padding: 24px;
+    padding-left: 0;
     grid-template-columns: 219px minmax(0, 1fr);
     gap: 24px;
     border-radius: 16px;
