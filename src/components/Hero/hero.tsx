@@ -1,5 +1,5 @@
 import css from './hero.module.css'
-import Link from 'next/link'
+
 
 
 export default function Hero() {
