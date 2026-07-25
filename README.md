@@ -1,36 +1,127 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TravelTrucks 🚐
 
-## Getting Started
+A modern web application for browsing and exploring camper vehicles.
 
-First, run the development server:
+**TravelTrucks** allows users to discover available campers through a clean and responsive interface designed for travelers looking for comfortable road trip solutions.
+
+## ✨ Features
+
+- Browse available camper vehicles
+- View camper details
+- Responsive design for different screen sizes
+- Modern and user-friendly interface
+- Built with a scalable Next.js architecture
+- Type-safe development with TypeScript
+
+## 🛠 Technologies
+
+The project is built using:
+
+- **Next.js** — React framework for production-ready applications
+- **React** — library for building user interfaces
+- **TypeScript** — static typing for safer code
+- **CSS** — styling and responsive layouts
+- **ESLint** — code quality and consistency
+
+## 📂 Project Structure
+
+```text
+TravelTrucks
+│
+├── public/              # Static assets
+│
+├── src/                 # Application source code
+│
+├── next.config.ts       # Next.js configuration
+├── package.json         # Dependencies and scripts
+├── tsconfig.json        # TypeScript configuration
+└── eslint.config.mjs    # ESLint configuration
+```
+
+## 🚀 Getting Started
+
+Follow these steps to run the project locally.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/SCBProd/TravelTrucks.git
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open your browser and navigate to:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📦 Available Scripts
 
-## Learn More
+### Development mode
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Runs the application in development mode.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Production build
 
-## Deploy on Vercel
+```bash
+npm run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Creates an optimized production build.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Start production server
+
+```bash
+npm run start
+```
+
+Runs the production version of the application.
+
+### Lint
+
+```bash
+npm run lint
+```
+
+Checks the project for code quality issues.
+
+## 🌍 Deployment
+
+The application can be deployed on any platform supporting Next.js applications, such as:
+
+- Vercel
+- Netlify
+- Other Node.js hosting platforms
+
+## 📌 Future Improvements
+
+Possible improvements:
+
+- Add advanced camper filtering
+- Implement user favorites
+- Add booking functionality
+- Connect with a backend API
+- Add authentication
+
+## 👨‍💻 Author
+
+Created by **SCBProd**
+
+---
+
+🚐 **TravelTrucks — find your perfect camper and start your next adventure.**
