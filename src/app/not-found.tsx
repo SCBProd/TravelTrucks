@@ -1,3 +1,7 @@
-export default function None() {
-    return null;
+export default async function Page() {
+  return (
+    <div>
+      DETAIL PAGE WORKS
+    </div>
+  );
 }

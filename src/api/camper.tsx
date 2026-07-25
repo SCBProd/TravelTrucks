@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { CamperListResponse } from "@/types/camper";
+import type { CamperListResponse ,  } from "@/types/camper";
 
 const api = axios.create({
   baseURL: "https://campers-api.goit.study",
@@ -19,3 +19,5 @@ export const fetchCampers = async ({
 
   return data;
 };
+
+

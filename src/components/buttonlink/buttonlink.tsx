@@ -1,9 +1,17 @@
 import Link from "next/link";
-import type { AnchorHTMLAttributes, ReactNode } from "react";
+
+import type {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  ReactNode,
+} from "react";
+
 import styles from "./Css.module.css";
+
 
 type ButtonVariant = "primary" | "outline";
 type ButtonSize = "medium" | "large";
+
 
 interface ButtonLinkProps
   extends Omit<
@@ -18,12 +26,31 @@ interface ButtonLinkProps
   variant?: ButtonVariant;
 }
 
+
+interface ButtonProps
+  extends ButtonHTMLAttributes<HTMLButtonElement> {
+  children: ReactNode;
+  className?: string;
+  fullWidth?: boolean;
+  size?: ButtonSize;
+  variant?: ButtonVariant;
+}
+
+
+interface ButtonClassOptions {
+  className?: string;
+  fullWidth?: boolean;
+  size?: ButtonSize;
+  variant?: ButtonVariant;
+}
+
+
 function getButtonClasses({
   className,
   fullWidth = false,
   size = "large",
   variant = "primary",
-}: Omit<ButtonLinkProps, "children" | "href">) {
+}: ButtonClassOptions) {
   return [
     styles.button,
     styles[variant],
@@ -35,13 +62,14 @@ function getButtonClasses({
     .join(" ");
 }
 
+
 export default function ButtonLink({
   children,
   className,
-  fullWidth,
+  fullWidth = false,
   href,
-  size,
-  variant,
+  size = "large",
+  variant = "primary",
   ...props
 }: ButtonLinkProps) {
   return (
@@ -57,5 +85,31 @@ export default function ButtonLink({
     >
       {children}
     </Link>
+  );
+}
+
+
+export function Button({
+  children,
+  className,
+  fullWidth = false,
+  size = "large",
+  type = "button",
+  variant = "primary",
+  ...props
+}: ButtonProps) {
+  return (
+    <button
+      className={getButtonClasses({
+        className,
+        fullWidth,
+        size,
+        variant,
+      })}
+      type={type}
+      {...props}
+    >
+      {children}
+    </button>
   );
 }

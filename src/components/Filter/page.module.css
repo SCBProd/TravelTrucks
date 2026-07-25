@@ -5,6 +5,8 @@
 
 /* FIXED FILTER */
 
+/* FIXED FILTER */
+
 .test1 {
     border-radius: 20px;
     padding: 24px;
@@ -16,14 +18,13 @@
 
     box-sizing: border-box;
 
-    position: fixed;
+    position: relative;
 
-    top: 60px;
-    left: 64px;
+    margin-top: 60px;
+    margin-left: 64px;
 
-    z-index: 1000;
+    z-index: 1;
 }
-
 
 /* TITLES */
 

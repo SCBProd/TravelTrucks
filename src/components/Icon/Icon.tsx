@@ -9,6 +9,7 @@ export const ICON_NAMES = [
   "Icons",
   "map",
   "X",
+  "err",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

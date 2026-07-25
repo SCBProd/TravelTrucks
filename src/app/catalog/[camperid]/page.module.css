@@ -1,0 +1,70 @@
+.wrapper {
+    flex: 1;
+    background: var(--color-white);
+}
+
+.container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.topSection {
+    display: grid;
+    grid-template-columns: 638px 650px;
+    gap: 24px;
+    align-items: flex-start;
+    padding-top: 64px;
+}
+
+.bottomSection {
+    display: grid;
+    grid-template-columns: 623px 641px;
+    gap: 48px;
+    align-items: flex-start;
+    margin-top: 88px;
+    padding-bottom: 64px;
+}
+
+.reservationBox {
+    padding-top: 56px;
+}
+
+@media (max-width: 1439px) {
+
+    .topSection,
+    .bottomSection {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.0188fr);
+    }
+}
+
+@media (max-width: 899px) {
+    .topSection {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1024px) {
+    .bottomSection {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .reservationBox {
+        width: 100%;
+        max-width: 641px;
+        padding-top: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .topSection {
+        padding-top: 32px;
+    }
+
+    .bottomSection {
+        margin-top: 48px;
+        padding-bottom: 40px;
+    }
+}

@@ -1,18 +1,10 @@
-import Header  from '../components/Header/head'
-import Hero from '../components/Hero/hero'
-import css from './page.module.css'
-export default function None() {
-    return(
-        <><head>
-            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-            <title>Document</title>
-        </head><body>
-                <div className={css.page}>
+import Hero from "@/components/Hero/hero";
+import css from "./page.module.css";
 
-
-                    <Hero></Hero>
-                </div>
-
-            </body></>
-    )           
+export default function Home() {
+  return (
+    <main className={css.page}>
+      <Hero />
+    </main>
+  );
 }

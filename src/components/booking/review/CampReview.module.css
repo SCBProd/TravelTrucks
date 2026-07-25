@@ -1,0 +1,97 @@
+.reviews {
+  width: 623px;
+}
+
+.heading {
+  color: var(--color-text);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.33;
+}
+
+.list {
+  display: flex;
+  margin-top: 24px;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  width: 623px;
+  height: 180px;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--color-surface);
+}
+
+.reviewer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  display: grid;
+  width: 60px;
+  height: 60px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 60px;
+  color: var(--color-primary);
+  background-color: var(--color-white);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.33;
+}
+
+.name {
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.rating {
+  display: flex;
+  margin-top: 4px;
+  gap: 4px;
+}
+
+.rating svg {
+  flex: 0 0 auto;
+}
+
+.comment {
+  display: -webkit-box;
+  margin-top: 24px;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@media (max-width: 1439px) {
+  .reviews {
+    width: 100%;
+    max-width: 623px;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  .card {
+    height: auto;
+    min-height: 180px;
+  }
+}
+
+@media (max-width: 767px) {
+  .comment {
+    display: block;
+    -webkit-line-clamp: unset;
+  }
+}
